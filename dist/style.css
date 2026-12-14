@@ -351,11 +351,11 @@ main{overflow-x:clip}
  .contents a svg{grid-column:3;grid-row:1;color:var(--blue);opacity:1;align-self:end}
  .contents .project-title{grid-column:2/4;grid-row:2;align-self:start;text-wrap:pretty;overflow-wrap:anywhere}
  .contents a:active .project-title{color:var(--blue)}
- .contents a:first-child{grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:13px;font-size:clamp(20px,5.4vw,30px);padding-top:13px}
- .contents a:first-child .engraving{grid-column:1/-1;grid-row:1;max-width:510px;justify-self:center}
- .contents a:first-child .num{grid-row:2;grid-column:1;align-self:start;margin-top:.3em}
- .contents a:first-child .project-title{grid-row:2;grid-column:2}
- .contents a:first-child svg{grid-row:2;align-self:start}
+ .contents a:first-of-type{grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:13px;font-size:clamp(20px,5.4vw,30px);padding-top:13px}
+ .contents a:first-of-type .engraving{grid-column:1/-1;grid-row:1;max-width:510px;justify-self:center}
+ .contents a:first-of-type .num{grid-row:2;grid-column:1;align-self:start;margin-top:.3em}
+ .contents a:first-of-type .project-title{grid-row:2;grid-column:2}
+ .contents a:first-of-type svg{grid-row:2;align-self:start}
  .own{margin-top:1.35em;padding:.5em 0}
  .backlist{margin-bottom:1em}
  .sheet-wrap .plate-head{font-size:12px}
@@ -373,3 +373,135 @@ main{overflow-x:clip}
  #homeScene.intro .art{height:65vw}
  .slides [data-pane=about] p:first-of-type{font-size:1.13em}
 }
+
+/* ===== Правки заказчика, декабрь 2026 ===== */
+/* Восемь пунктов меню: на узких планшетах меню убирается под кнопку. */
+@media(min-width:761px) and (max-width:900px){
+ header{position:relative;z-index:5}
+ .menu{display:grid;place-items:center;width:42px;height:42px}.menu svg{width:24px}
+ nav{display:none;position:absolute;right:0;top:100%;width:min(360px,100%);padding:0 2.45vw 15px;background:var(--paper);flex-direction:column;align-items:stretch;gap:0;font-size:17px;box-shadow:0 12px 16px #13141012}
+ nav.show{display:flex}nav a{padding:12px 0;border-top:1px solid var(--line)}nav .current:after{display:none}
+}
+/* Многострочные заголовки из букв. */
+h1.lines{display:flex;flex-direction:column;align-items:flex-start;gap:.55vw;height:auto!important}
+h1.lines .letters{height:4.65vw;width:auto}
+.lead{font-size:1.04em;margin-bottom:.5em}
+
+/* Как мы работаем: экспедиции и этапы. */
+.slides [data-pane="steps"] h1{height:4.7vw}
+@media(min-width:761px){.slides [data-pane="steps"] h1{margin-bottom:1.38vw}}
+.stages{gap:.55em}
+.stages button{width:2.25em;height:2.25em;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;padding:0;font-variant-numeric:tabular-nums}
+.choices.stages [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.frames,.route,.stop{display:none}
+:is([data-pick="field"],[data-pick="steps"]) .art :is(.leader,.tag,.pine,.hot){display:none}
+:is([data-pick="field"],[data-pick="steps"]) .base{opacity:0}
+[data-pick="field"] .muted{opacity:.22}[data-pick="steps"] .muted{opacity:.8}
+[data-pick="field"] .frames{display:grid;position:absolute;right:var(--pad);top:5%;width:50%;grid-template-columns:1fr 1fr;gap:.7vw;align-content:start;animation:open-town .75s cubic-bezier(.3,.08,.2,1) both}
+.frames button{aspect-ratio:1.29;background:url('assets/expedition.webp') no-repeat var(--pos)/204% auto;filter:grayscale(1) sepia(.32) contrast(1.13);transition:filter .3s,transform .3s;cursor:zoom-in}
+.frames button:hover,.frames button:focus-visible{filter:none;transform:scale(1.015)}
+.frames[data-open] button:not(.open){display:none}
+.frames .open{grid-area:1/1/3/3;filter:none;cursor:zoom-out}
+.shot-caption{grid-column:1/-1;font-size:1.05vw;line-height:1.35;background:var(--paper);color:var(--ink);max-width:60ch}
+.shot-caption:empty{display:none}
+[data-pick="steps"] .route{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--blue);stroke-width:clamp(2px,.22vw,4px);stroke-dasharray:10 8;stroke-linecap:round;animation:walk 1.4s linear infinite,trace-wood 1s cubic-bezier(.33,.05,.22,1) both}
+@keyframes walk{to{stroke-dashoffset:-36}}
+[data-pick="steps"] .stop{display:grid;position:absolute;width:max(44px,3.9vw);aspect-ratio:1;transform:translate(-50%,-50%);place-items:center;z-index:1}
+.stop span{display:grid;place-items:center;width:max(30px,2.5vw);aspect-ratio:1;border-radius:50%;background:var(--paper);border:2px solid var(--blue);color:var(--blue);font-weight:700;font-size:max(15px,1.15vw);transition:transform .23s,background .23s,color .23s}
+.stop:hover span,.stop[aria-pressed=true] span{background:var(--blue);color:white;transform:scale(1.14)}
+@media(max-width:760px){
+ h1.lines .letters{height:10.4vw}h1.lines{gap:1.6vw}
+ [data-chapter=field] .mobile-title{width:62%}
+ [data-chapter=steps] .mobile-title{width:34%}
+ [data-pick="field"] .frames{right:var(--pad);left:var(--pad);top:auto;bottom:0;width:auto;height:72%;grid-template-rows:1fr 1fr;gap:6px}
+ .frames button{aspect-ratio:auto;height:100%}
+ .shot-caption{position:absolute;left:0;right:0;bottom:0;font-size:13px;padding:.5em .6em;background:#efede9ee}
+ .stages button{width:40px;height:40px}
+}
+
+/* Типовые проекты: группы, цены и сроки. */
+.contents .group-head{margin:0;padding:.9em 0 .4em;font-weight:700;font-size:.9em;color:var(--blue);border-bottom:1px solid var(--line)}
+.contents .group-head:first-child{padding-top:.45em}
+@media(min-width:761px){.contents a{grid-template-columns:auto 1fr auto auto}}
+.contents .cost{font-size:.82em;color:#595b55;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price.term{margin-top:.35em;border-top:0;padding-top:0}
+.estimate{font-size:.8em!important;color:#535550;margin-top:.5em}
+@media(max-width:760px){
+ .contents a,.contents a[aria-current]{grid-template-rows:auto auto auto}
+ .contents a .engraving{grid-row:1/4}
+ .contents .cost{grid-column:2/4;grid-row:3;font:500 13px/1.2 'Courier New',monospace;color:#535550}
+ .contents a:first-of-type .cost{grid-row:3;grid-column:2/4}
+ .contents .group-head{font-size:15px;padding-top:1.2em}
+}
+
+/* Блог: карта экспедиций. */
+.map-plate{min-width:0}
+.map-box{position:relative;aspect-ratio:1.8163;margin:1.2em 0 .6em}
+.map{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.map .grid path{fill:none;stroke:#1314102e;stroke-width:1;vector-effect:non-scaling-stroke}
+.map .land-edge{fill:var(--paper);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;paint-order:stroke;vector-effect:non-scaling-stroke}
+.map .land{fill:url(#dots)}
+#dots circle{fill:#131410;opacity:.5}
+.capital circle{fill:var(--ink)}.capital text{font:600 19px 'Courier New',monospace;fill:var(--ink)}
+.pins{position:absolute;inset:0}
+.pin{position:absolute;width:0;height:0;padding:0;color:var(--ink)}
+.pin i{position:absolute;left:-16px;top:-16px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%}
+.pin i:before{content:'';width:13px;height:13px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px var(--paper);transition:transform .2s}
+.pin i:after{content:'';position:absolute;inset:3px;border-radius:50%;border:2px solid var(--blue);opacity:0;animation:ping 2.6s ease-out infinite}
+.pin:nth-child(2n) i:after{animation-delay:1.3s}
+@keyframes ping{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.pin span{position:absolute;left:15px;top:-.72em;white-space:nowrap;background:var(--paper);padding:.12em .35em;font:600 clamp(11px,.82vw,17px)/1.2 'Courier New',monospace;text-transform:uppercase;letter-spacing:.03em}
+.pin.flip span{left:auto;right:15px}
+.pin:hover span{color:var(--blue)}
+.pin[aria-pressed=true] i:before{transform:scale(1.45);background:var(--ink)}
+.pin[aria-pressed=true] span{background:var(--blue);color:white}
+.pin:focus-visible{outline:none}.pin:focus-visible i{outline:3px solid #ed771f}
+.place-card{border-top:2px solid var(--ink);padding-top:.8em}
+.place-card h3{font-size:1.35em;letter-spacing:-.04em;line-height:1.05}
+.place-card .where{font:normal clamp(11px,.9vw,19px)/1.35 'Courier New',monospace;color:var(--blue);margin:.25em 0 .6em}
+.place-card .pager{margin-top:1em}
+@media(max-width:760px){.pin span{display:none;font-size:11px;top:-.8em}.pin[aria-pressed=true] span{display:block}.pin i:before{width:11px;height:11px}.capital text{font-size:24px}}
+
+/* Участвовать в экспедиции. */
+.feature.join{row-gap:3.2vw}
+.join h1{height:auto;margin:0 0 1.6vw}
+.join-lead{font-size:1.06em;font-weight:600;letter-spacing:-.025em;line-height:1.3;max-width:36em}
+.formats{margin-top:1.1em}
+#format .details{margin:.5em 0 0}#format .details dt{margin-top:.6em}
+.sheet-photo{width:202%;height:auto;position:absolute;left:0;top:0;max-width:none;transform:translate(var(--px),var(--py));display:block}
+.trips{grid-column:1/-1;border-top:2px solid var(--ink);padding-top:1.8vw}
+.trips h2{font-size:clamp(28px,2.6vw,60px);letter-spacing:-.045em;line-height:1}
+.trips-lead{margin-top:.5em;color:#3f413c}
+.trip-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4vw;margin-top:1.2em}
+.trip-list details{border-top:1px solid var(--ink)}
+.trip-list summary{display:grid;grid-template-columns:auto 1fr auto;gap:1em;align-items:center;padding:.85em 0;cursor:pointer;list-style:none}
+.trip-list summary::-webkit-details-marker{display:none}
+.trip-list summary:hover b{color:var(--blue)}
+.trip-list b{display:block;font-size:1.18em;letter-spacing:-.03em}.trip-list em{display:block;font-style:normal;color:#4f514d;font-size:.85em;margin-top:.1em}
+.trip-list summary i{width:1.6em;height:1.6em;border-radius:50%;border:1.5px solid var(--blue);display:grid;place-items:center;color:var(--blue);transition:transform .25s}
+.trip-list summary i:before{content:'+';font:600 1.1em/1 Arial,sans-serif}
+.trip-list details[open] summary i{transform:rotate(45deg);background:var(--blue);color:white}
+.trip-body{padding:0 0 1.2em 2.4em}.trip-body .pager{margin-top:.7em}
+@media(max-width:760px){
+ .join h1{margin-bottom:5vw}
+ .trips{padding-top:6vw}.trip-list{grid-template-columns:minmax(0,1fr)}
+ .trip-body{padding-left:0}
+}
+
+/* Онлайн-исследование: подбор проекта. */
+.archive .q{font-weight:700;margin-top:1em}
+.choices.quiz{flex-wrap:wrap;gap:.5em .55em;margin:.5em 0 .3em}
+.quiz button{border:1.5px solid var(--ink);padding:.42em .85em;border-radius:2em;font-size:.92em}
+.choices.quiz [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.pick{border-top:2px solid var(--ink);margin-top:1.1em;padding-top:.8em}
+.pick .decision-title{font-size:1.2em;font-weight:700;letter-spacing:-.03em}
+#pick .hint{margin-top:.9em}
+
+/* Контакты: тема обращения. */
+.topics{flex-wrap:wrap;margin:0 0 1.1em}
+:is([data-pick="field"],[data-pick="steps"]) .overview-detail{display:inline}
+.slides [data-pane=steps] .decision-title{font-size:1.17em;line-height:1.13;font-weight:700;letter-spacing:-.03em}
+.slides [data-pane=steps] .changing p+p{margin-top:.4em}
+.join .decision-title{font-size:1.15em;font-weight:700;letter-spacing:-.03em;margin-top:.2em}
+@media(max-width:760px){.choices.formats{flex-wrap:wrap;gap:.35em 1.3em}.formats button{white-space:nowrap}}
+.trip-list{align-items:start}
