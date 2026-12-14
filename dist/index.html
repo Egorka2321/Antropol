@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Антрополе — агентство полевых исследований</title>
+<meta name="description" content="Антрополе. Полевые социологические и антропологические исследования для бизнеса, городов и общественных организаций.">
+<link rel="icon" href="assets/mark.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=10"></head>
+<body>
+<noscript><p style="padding:18px;background:white">Для работы кнопок и анимации откройте макет в браузере с включённым JavaScript.</p></noscript>
+<header>
+ <a class="brand" href="#about" aria-label="Антрополе, в начало"><img src="assets/antropole.svg?v=2" width="516" height="108" alt="Антрополе"></a>
+ <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H23M1 16H23"/></svg></button>
+ <nav id="nav" aria-label="Главное меню"><a href="#about">О нас</a><a href="#team">Команда</a><a href="#method">Как мы работаем</a><a href="#projects">Типовые проекты</a><a href="#journal">Блог</a><a href="#contact">Контакты</a></nav>
+</header>
+<div class="ticker" role="region" aria-label="Материалы Антрополя">
+ <div class="tape"><div class="rail"></div></div>
+ <button class="pause" aria-label="Остановить строку"><span></span></button>
+</div>
+<main>
+<section id="homeScene" aria-label="Об агентстве и нашем подходе" data-pick="intro">
+ <div class="left">
+  <div class="chapters" role="navigation" aria-label="Наш подход" hidden>
+   <a href="#method">Подход</a><a href="#forest">Лес</a><a href="#trees">Деревья</a><a href="#together">Вместе</a><a href="#value">Для заказчика</a>
+  </div>
+  <div class="window">
+   <div class="slides">
+    <article data-pane="about" class="selected">
+     <h1 data-title="О НАС">О нас</h1>
+     <p>«Антрополе» — агентство полевых социологических и антропологических исследований.</p>
+     <p>Мы едем туда, где живут и работают люди, которых коснётся ваше решение. Разговариваем с ними и наблюдаем, как устроена их повседневная жизнь.</p>
+     <p>Так мы помогаем понять, почему уходят сотрудники, кому нужна новая услуга и как городской проект изменит жизнь района.</p>
+    </article>
+    <article data-pane="method">
+     <h1 data-title="ЛЕС И ДЕРЕВЬЯ">Лес и деревья</h1>
+     <p>Количественные исследования позволяют увидеть <a href="#forest">лес</a>. По данным опроса можно судить, насколько распространено мнение и кто чаще его разделяет.</p>
+     <p>В качественных исследованиях мы рассматриваем отдельные <a href="#trees">деревья</a>. В поле выясняется, как люди пришли к своему решению и почему за одинаковыми ответами порой стоят совсем разные обстоятельства.</p>
+     <p class="question">Например, почему люди остаются в своём городе?</p>
+    </article>
+    <article data-pane="forest">
+     <h1 data-title="ЛЕС">Лес</h1>
+     <p>Представим, что мы спросили 100 жителей небольшого города, планируют ли они жить здесь в ближайшие три года.</p>
+     <div class="graph" role="list" aria-label="Условные результаты опроса ста жителей">
+      <div role="listitem"><span>Планируют остаться</span><i style="--pct:68%"></i><b>68 %</b></div>
+      <div role="listitem"><span>Планируют уехать</span><i style="--pct:20%"></i><b>20 %</b></div>
+      <div role="listitem"><span>Пока не решили</span><i style="--pct:12%"></i><b>12 %</b></div>
+     </div>
+     <p>68 человек собираются остаться. Все ли они хотят здесь жить? И готовы ли работать на местном предприятии?</p>
+     <small>Условный пример. Данные и истории вымышлены.</small>
+    </article>
+    <article data-pane="trees">
+     <h1 data-title="ДЕРЕВЬЯ">Деревья</h1>
+     <p>Все трое ответили «останусь». Выберите имя или дерево, чтобы узнать почему.</p>
+     <div class="choices people" role="group" aria-label="Истории жителей"><button data-person="1">Анна</button><button data-person="2">Павел</button><button data-person="3">Марина</button></div>
+     <div id="account" class="changing" aria-live="polite"></div>
+     <small>Вымышленные истории для иллюстрации подхода.</small>
+    </article>
+    <article data-pane="together">
+     <h1 data-title="ВМЕСТЕ">Вместе</h1>
+     <p class="question">Что означают эти 68 %?</p>
+     <p>Анна рассчитывает на помощь семьи. Павел уже работает удалённо. Марина уехала бы, если бы могла. В опросе все трое попали в одну группу.</p>
+     <p>Поэтому по этим 68 % трудно судить, сколько у местного предприятия потенциальных сотрудников. После интервью мы можем точнее спросить, кто ищет работу в городе и на каких условиях готов выйти на смену.</p>
+    </article>
+    <article data-pane="value">
+     <h1 data-title="ДЛЯ ЗАКАЗЧИКА">Для заказчика</h1>
+     <div class="choices clients" role="group" aria-label="Примеры решений"><button data-client="town">Для города</button><button data-client="business">Для бизнеса</button></div>
+     <div class="changing" id="decision" aria-live="polite"></div>
+     <p class="bottomline">В интервью мы выясняем, что влияет на выбор людей. В опросе проверяем, для скольких это важно. Так «Антрополе» помогает заказчику решить, что попробовать первым.</p>
+     <small>Город и истории жителей вымышлены.</small>
+    </article>
+   </div>
+  </div>
+  <div class="move">
+   <a class="prev" href="#about" aria-label="Назад" hidden>←</a>
+   <a class="next" href="#method"><span>Как мы работаем</span><span class="arr">→</span></a>
+   <a class="side-path" href="#expeditions">Экспедиции</a>
+  </div>
+ </div>
+ <div class="art" role="group" aria-label="Лес и деревья">
+  
+     <svg preserveAspectRatio="none" class="wood" viewBox="0 170 1586 822" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <defs>
+<filter id="soft" x="-35%" y="-15%" width="170%" height="130%"><feGaussianBlur stdDeviation="5.8"/></filter><clipPath id="cut"><path d="M0 710H618L677 648L680 564L713 524L713 480L649 450V175H1355V267H1586V992H0Z"/></clipPath>
+<mask id="spruce2" maskUnits="userSpaceOnUse" x="0" y="170" width="1586" height="822"><path fill="white" filter="url(#soft)" d="M799 640L810 677 827 699 839 722 868 746 832 742 855 770 838 769 872 798 839 794 884 833 845 823 866 851 890 871 840 856 901 906 858 893 886 923 852 911 896 967 861 951 883 992H692L750 947 705 959 741 916 703 928 739 886 707 889 745 855 713 861 751 816 729 820 761 791 740 792 763 763 749 760 776 723 754 730 782 693Z"/></mask>
+<mask id="spruce3" maskUnits="userSpaceOnUse" x="0" y="170" width="1586" height="822"><path fill="white" filter="url(#soft)" d="M1517 385L1531 430 1550 459 1530 455 1560 494 1543 492 1571 531 1547 524 1586 574V992H1390L1430 931 1373 946 1441 873 1395 882 1446 818 1381 831 1454 770 1413 776 1461 723 1409 726 1462 676 1428 683 1468 631 1441 639 1476 602 1430 612 1472 562 1444 573 1487 519 1465 522 1498 474 1480 480 1502 441Z"/></mask>
+<filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix values="1.16 0 0 0 -.012 0 1.19 0 0 -.018 0 0 1.25 0 -.045 0 0 0 1 0"/></filter>
+<filter id="mono" color-interpolation-filters="sRGB"><feColorMatrix values=".43 .7 .06 0 -.026 .43 .7 .06 0 -.026 .43 .7 .06 0 -.026 0 0 0 1 0"/></filter>
+<filter id="blue" color-interpolation-filters="sRGB"><feColorMatrix values=".43 .7 .06 0 .025 .34 .56 .04 0 .21 0 0 0 0 1 0 0 0 1 0"/></filter>
+<!-- The printed plate includes three old callouts. In the overview, cover
+     those positions with neighbouring details from the same engraving. -->
+<clipPath id="spruce-left-detail"><path d="M768 772L782 760L812 765L815 787L805 809L778 806L765 789Z"/></clipPath>
+<clipPath id="spruce-right-detail"><path d="M1482 583L1497 566L1524 571L1531 592L1515 616L1491 611L1482 601Z"/></clipPath>
+<clipPath id="branch-detail"><path d="M1171 398L1215 364L1220 362L1303 297L1309 302L1232 367L1228 376L1189 405L1185 415L1170 410Z"/></clipPath>
+<image id="plate" width="1586" height="992" xlink:href="assets/forest.webp"/>
+       <g id="cover-callouts">
+        <g clip-path="url(#spruce-left-detail)"><use xlink:href="#plate" y="-51"/></g>
+        <g clip-path="url(#spruce-right-detail)"><use xlink:href="#plate" x="-4" y="-52"/></g>
+        <g clip-path="url(#branch-detail)"><use xlink:href="#plate" x="-4" y="12"/></g>
+        <path d="M1300 307L1359 262" fill="none" stroke="white" stroke-width="9"/>
+       </g>
+</defs><g clip-path="url(#cut)"><g class="base" filter="url(#paper)"><use xlink:href="#plate"/><use class="mobile-cover" xlink:href="#cover-callouts"/></g><g class="muted" filter="url(#mono)">
+       <use xlink:href="#plate"/>
+       <use class="overview-detail" xlink:href="#cover-callouts"/>
+      </g>
+      <g class="chosen two" mask="url(#spruce2)"><g filter="url(#blue)"><use xlink:href="#plate"/><use class="mobile-cover" xlink:href="#cover-callouts"/></g></g>
+      <g class="chosen three" mask="url(#spruce3)"><g filter="url(#blue)"><use xlink:href="#plate"/><use class="mobile-cover" xlink:href="#cover-callouts"/></g></g></g>
+     </svg>
+  <svg class="forest-trace" viewBox="0 170 1586 822" preserveAspectRatio="none" aria-hidden="true">
+   <path vector-effect="non-scaling-stroke" transform="translate(0 -9.35) scale(1.1636 1.055)" d="M-12 806 Q13 830 36 817 T78 790 Q88 783 100 794 Q137 831 164 805 Q190 771 219 786 Q251 795 274 750 Q291 717 310 748 Q331 769 352 745 Q370 720 389 701 Q410 684 425 663 Q439 646 458 667 Q472 686 496 692 Q517 704 535 683 Q552 662 568 669 Q586 674 606 646 Q610 633 588 619 Q565 604 588 568 Q610 538 644 515 Q673 496 708 477 Q729 466 723 455 Q719 448 697 457 Q679 465 666 467 Q612 492 573 453 Q545 428 545 398 Q545 367 580 330 Q608 305 647 304 Q668 303 684 284 Q711 251 757 240 Q792 231 812 210 Q839 180 885 175 Q943 163 981 168 Q1012 170 1034 193 Q1071 196 1091 218 Q1117 240 1102 267 Q1096 281 1114 285 Q1150 304 1181 299 Q1221 292 1259 314 Q1284 326 1292 345 Q1296 354 1306 355 Q1320 356 1326 379 Q1338 408 1376 383"/>
+  </svg>
+  <div class="mobile-title" aria-hidden="true"></div>
+  <div class="riverside">
+   <svg class="river-plate" viewBox="0 0 1536 1024" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+     <image id="river" width="1536" height="1024" xlink:href="assets/river-town.webp"/>
+     <filter id="spot-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix values=".27 .60 .14 0 -.16 .23 .50 .12 0 .055 .02 .04 .01 0 .93 0 0 0 1 0"/>
+     </filter>
+     <clipPath id="mill-buildings"><path d="M833 601V474L847 469V461L884 454V444H897V451L919 443V434H934V440L951 434V420H971V430L1015 391V373L1033 362L1056 373V383L1125 390V377L1141 366L1156 377V394L1252 402V390L1268 384L1274 161L1269 140L1287 132H1300L1316 141L1310 160L1317 373H1321V406L1373 413V401L1387 394L1403 403V415L1488 427V415L1500 409L1511 420V429L1536 431V611L1478 603L1444 608L1412 582L1374 563L1350 572L1322 608L1276 604L1251 614L1085 630L1052 615L1008 623L961 611L931 600L902 580L872 595Z"/></clipPath>
+     <clipPath id="town-buildings"><path d="M0 389L60 377L67 393L66 452L83 462L94 455L85 363L119 355V337H144V354L194 357L234 345L312 415L344 408L360 405V347L353 344L387 304L380 276L395 255V217H401V255L417 276L408 301L442 347L432 350V423L465 441L494 439L501 408L515 423V439L543 441L566 491L577 494L581 503L611 501V482H625V500L655 492L698 535L692 596L639 596L607 584L570 602L562 560L569 484L546 543L538 594L505 595L485 607L469 598L441 615L386 614L351 609L337 644L306 636L235 640L192 612L171 617L147 604L100 619L78 602L73 502L57 497L38 610L0 610Z"/></clipPath>
+    </defs>
+    <use xlink:href="#river"/>
+    <g class="town-ink" clip-path="url(#town-buildings)"><use filter="url(#spot-ink)" xlink:href="#river"/></g>
+    <g class="mill-ink" clip-path="url(#mill-buildings)"><use filter="url(#spot-ink)" xlink:href="#river"/></g>
+   </svg>
+   <button class="bank town-bank" data-client="town" aria-label="Выбрать город"><span>Город</span></button>
+   <button class="bank mill-bank" data-client="business" aria-label="Выбрать предприятие"><span>Предприятие</span></button>
+  </div>
+  <svg class="leader" preserveAspectRatio="none" viewBox="0 170 1586 822" aria-hidden="true"><path d="M1224 370L1365 260H1375" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+  <button class="tag" data-person="1">Наш подход ↗</button>
+  <button class="pine" data-person="1" aria-label="Выбрать сосну" tabindex="-1"></button>
+  <button class="hot p1" data-person="1" aria-label="Выбрать первое дерево"><span>+</span></button>
+  <button class="hot p2" data-person="2" aria-label="Выбрать второе дерево"><span>+</span></button>
+  <button class="hot p3" data-person="3" aria-label="Выбрать третье дерево"><span>+</span></button>
+ </div>
+</section>
+<section id="catalogScene" class="feature catalog" hidden>
+ <div class="catalog-list">
+  <h1 data-title="ПРОЕКТЫ">Типовые проекты</h1>
+  <div class="choices modes" role="group" aria-label="Как показать проекты"><button data-mode="question" aria-pressed="true">По задаче</button><button data-mode="name" aria-pressed="false">По названию</button></div>
+  <div role="navigation" class="contents" aria-label="Выбор проекта"></div>
+  <a class="own under" href="#custom">У нас другая задача</a>
+ </div>
+ <div class="sheet-wrap"><a class="backlist under" href="#projects">К списку проектов</a><article id="sheet" aria-live="polite"></article></div>
+</section>
+<section class="feature staff" id="teamScene" hidden>
+ <div class="directory">
+  <h1 data-title="КОМАНДА">Команда</h1>
+  <div class="roster"></div>
+  <a class="under team-tradition" href="#expeditions">О полевых экспедициях</a>
+ </div>
+ <figure class="plate" data-member-view="0">
+  <div class="plate-head"><span>Пример портретов для макета</span><span>Русский Север</span></div>
+  <div class="portrait-frame">
+   <img id="portrait" src="assets/team.webp" alt="Демонстрационное изображение. Люди на нём вымышлены.">
+   <div class="grain"></div>
+   <div class="faces"><button data-member="1" aria-label="Приблизить первый демонстрационный портрет"><span>+</span></button><button data-member="2" aria-label="Приблизить второй демонстрационный портрет"><span>+</span></button><button data-member="3" aria-label="Приблизить третий демонстрационный портрет"><span>+</span></button></div>
+   <button class="unzoom" data-member="0" aria-label="Вернуться к общему снимку" hidden></button>
+  </div>
+  <figcaption class="plate-foot"><span>На снимке вымышленные люди</span><button data-member="0" class="under" hidden>Общий снимок</button></figcaption>
+  <small>Нажмите на снимок, чтобы приблизить портрет. Страница каждого сотрудника открывается по имени в списке.</small>
+ </figure>
+ <article id="dossier" hidden></article>
+</section>
+<section class="feature archive" id="archiveScene" hidden>
+ <div class="feature-copy">
+  <div class="eyebrow" id="category"></div>
+  <h1 id="archiveTitle"></h1>
+  <div id="storybody" aria-live="polite"></div>
+  <div class="pager" id="storynav"></div>
+  <small id="disclosure"></small>
+ </div>
+ <figure class="photo-plate"><div class="plate-head"><span id="photo-head">ПОЛЕВОЙ ДНЕВНИК</span><span id="plate-no"></span></div>
+  <div class="crop"><img src="assets/expedition.webp" alt="" id="photos"></div>
+  <figcaption class="plate-foot"><span id="caption"></span><span id="photo-index"></span></figcaption>
+ </figure>
+</section>
+<section class="feature reach" id="contactScene" hidden>
+ <div>
+  <div class="eyebrow">Антрополе</div><h1 data-title="КОНТАКТЫ">Контакты</h1>
+  <h2 id="enquiry">Обсудить исследование</h2>
+  <p>Расскажите, какое решение вам предстоит принять и что пока мешает его принять. Если у вас уже есть результаты опросов, интервью или наблюдений, начнём с них.</p>
+  <dl class="details contacts"><dt>Электронная почта</dt><dd>Адрес появится позже</dd><dt>Telegram</dt><dd>Ссылка появится позже</dd><dt>Телефон</dt><dd>Номер появится позже</dd></dl>
+  <a class="under" href="#projects">К типовым проектам</a>
+ </div>
+ <figure><div class="plate-head"><span>Полевые записи</span><span>Антрополе</span></div><div class="note-photo"></div><figcaption class="plate-foot">Иллюстрация к макету</figcaption></figure>
+</section>
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+</main>
+<script src="data.js"></script>
+<script src="app.js?v=10"></script></body></html>
